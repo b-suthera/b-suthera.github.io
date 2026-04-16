@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สไมล์เพอร์เฟค คลินิกทันตกรรม | Smile Perfect Dental Clinic</title>
+  <meta name="description" content="คลินิกทันตกรรมครบวงจร ด้วยเทคโนโลยีทันสมัย ทีมทันตแพทย์ผู้เชี่ยวชาญ พร้อมดูแลรอยยิ้มของคุณ">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    :root {
+      --primary: #4a9eda;
+      --primary-hover: #3a8eca;
+      --primary-foreground: #ffffff;
+      --background: #f8fbfd;
+      --foreground: #1e3a5f;
+      --card: #ffffff;
+      --card-foreground: #1e3a5f;
+      --muted: #f0f7fc;
+      --muted-foreground: #5a7a9a;
+      --border: #e0eef7;
+      --accent: #e8f4fc;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+    }
+    
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+    }
+    
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), #6bb8f0);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+    
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--foreground);
+    }
+    
+    .logo-subtext {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+    }
+    
+    .nav {
+      display: none;
+    }
+    
+    @media (min-width: 768px) {
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+    }
+    
+    .nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      transition: color 0.2s;
+    }
+    
+    .nav a:hover {
+      color: var(--primary);
+    }
+    
+    .header-cta {
+      display: none;
+    }
+    
+    @media (min-width: 768px) {
+      .header-cta {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+    }
+    
+    .phone-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.625rem 1.5rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+    
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--foreground);
+    }
+    
+    .btn-outline:hover {
+      background-color: var(--muted);
+    }
+    
+    /* Hero Section */
+    .hero {
+      padding: 8rem 1.5rem 6rem;
+      background: linear-gradient(180deg, var(--card) 0%, var(--background) 100%);
+    }
+    
+    .hero-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      gap: 4rem;
+      align-items: center;
+    }
+    
+    @media (min-width: 1024px) {
+      .hero-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background-color: var(--accent);
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--foreground);
+      margin-bottom: 1.5rem;
+    }
+    
+    @media (min-width: 768px) {
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+    }
+    
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--muted-foreground);
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    
+    .stat-value {
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+    }
+    
+    .hero-image {
+      display: flex;
+      justify-content: center;
+    }
+    
+    .hero-image-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--muted) 100%);
+      border-radius: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    
+    /* Services Section */
+    .services {
+      padding: 6rem 1.5rem;
+      background-color: var(--card);
+    }
+    
+    .services-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    
+    .section-badge {
+      display: inline-flex;
+      padding: 0.5rem 1rem;
+      background-color: var(--accent);
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--foreground);
+      margin-bottom: 1rem;
+    }
+    
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 2.5rem;
+      }
+    }
+    
+    .section-desc {
+      font-size: 1.125rem;
+      color: var(--muted-foreground);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .services-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    
+    @media (min-width: 768px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+    
+    .service-card:hover {
+      box-shadow: 0 10px 40px rgba(74, 158, 218, 0.1);
+      transform: translateY(-4px);
+    }
+    
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background-color: var(--accent);
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+    
+    .service-card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--foreground);
+      margin-bottom: 0.75rem;
+    }
+    
+    .service-card p {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      line-height: 1.6;
+    }
+    
+    /* Reviews Section */
+    .reviews {
+      padding: 6rem 1.5rem;
+      background-color: var(--background);
+    }
+    
+    .reviews-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    
+    .reviews-grid {
+      display: grid;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    
+    @media (min-width: 768px) {
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+    }
+    
+    .review-stars {
+      display: flex;
+      gap: 0.25rem;
+      margin-bottom: 1rem;
+      color: #fbbf24;
+    }
+    
+    .review-text {
+      font-size: 0.9375rem;
+      color: var(--foreground);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .review-avatar {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--primary), #6bb8f0);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+    }
+    
+    .review-name {
+      font-weight: 600;
+      color: var(--foreground);
+    }
+    
+    .review-info {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+    }
+    
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      background: var(--card);
+      border-radius: 1.5rem;
+      padding: 3rem;
+      border: 1px solid var(--border);
+    }
+    
+    @media (min-width: 768px) {
+      .stats-row {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .stats-item {
+      text-align: center;
+    }
+    
+    .stats-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .stats-label {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: var(--foreground);
+      color: white;
+      padding: 4rem 1.5rem 2rem;
+    }
+    
+    .footer-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    
+    .footer-grid {
+      display: grid;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+      }
+    }
+    
+    .footer-brand h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    
+    .footer-brand p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    
+    .footer h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 0.75rem;
+    }
+    
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    
+    .footer-links a:hover {
+      color: white;
+    }
+    
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 2rem;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.875rem;
+    }
+    
+    /* Mobile Menu Button */
+    .mobile-menu-btn {
+      display: flex;
+      padding: 0.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    
+    @media (min-width: 768px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+    
+    /* Star SVG */
+    .star-icon {
+      width: 20px;
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <a href="/" class="logo">
+        <div class="logo-icon">SP</div>
+        <div>
+          <div class="logo-text">Smile Perfect</div>
+          <div class="logo-subtext">Dental Clinic</div>
+        </div>
+      </a>
+      
+      <nav class="nav">
+        <a href="#services">บริการของเรา</a>
+        <a href="#reviews">รีวิว</a>
+        <a href="#about">เกี่ยวกับเรา</a>
+        <a href="#contact">ติดต่อเรา</a>
+      </nav>
+      
+      <div class="header-cta">
+        <a href="tel:021234567" class="phone-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          02-123-4567
+        </a>
+        <a href="/booking" class="btn btn-primary">นัดหมายแพทย์</a>
+      </div>
+      
+      <button class="mobile-menu-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+  
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-container">
+        <div>
+          <div class="hero-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            คลินิกมาตรฐาน ได้รับการรับรอง
+          </div>
+          <h1>รอยยิ้มสวย<br>เริ่มต้นที่นี่</h1>
+          <p>คลินิกทันตกรรมครบวงจร ด้วยเทคโนโลยีทันสมัย ทีมทันตแพทย์ผู้เชี่ยวชาญ พร้อมดูแลรอยยิ้มของคุณอย่างอ่อนโยน</p>
+          
+          <div class="hero-buttons">
+            <a href="/booking" class="btn btn-primary" style="padding: 0.875rem 2rem; font-size: 1rem;">นัดหมายแพทย์</a>
+            <a href="#services" class="btn btn-outline" style="padding: 0.875rem 2rem; font-size: 1rem;">ดูบริการทั้งหมด</a>
+          </div>
+          
+          <div class="hero-stats">
+            <div>
+              <div class="stat-value">15+</div>
+              <div class="stat-label">ปีประสบการณ์</div>
+            </div>
+            <div>
+              <div class="stat-value">10,000+</div>
+              <div class="stat-label">ลูกค้าไว้วางใจ</div>
+            </div>
+            <div>
+              <div class="stat-value">98%</div>
+              <div class="stat-label">ความพึงพอใจ</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hero-image">
+          <div class="hero-image-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary); opacity: 0.6;"><path d="M12 5.5c-1.5-1.5-4-1.5-5.5 0s-1.5 4 0 5.5l5.5 5.5 5.5-5.5c1.5-1.5 1.5-4 0-5.5s-4-1.5-5.5 0"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section class="services" id="services">
+      <div class="services-container">
+        <div class="section-header">
+          <div class="section-badge">บริการของเรา</div>
+          <h2 class="section-title">บริการทันตกรรมครบวงจร</h2>
+          <p class="section-desc">เราให้บริการทันตกรรมที่หลากหลาย ด้วยเทคโนโลยีที่ทันสมัย และทีมทันตแพทย์ผู้เชี่ยวชาญ</p>
+        </div>
+        
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="m6.34 6.34 2.83 2.83"/><path d="M2 12h4"/><path d="m6.34 17.66 2.83-2.83"/><path d="M12 18v4"/><path d="m17.66 17.66-2.83-2.83"/><path d="M18 12h4"/><path d="m17.66 6.34-2.83 2.83"/></svg>
+            </div>
+            <h3>ฟอกสีฟัน</h3>
+            <p>ฟอกสีฟันด้วยเทคโนโลยี LED ที่ปลอดภัย ให้ฟันขาวสว่างขึ้นถึง 8 เฉดสี</p>
+          </div>
+          
+          <div class="service-card">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            </div>
+            <h3>ตรวจสุขภาพฟัน</h3>
+            <p>ตรวจสุขภาพช่องปากอย่างละเอียด พร้อมคำแนะนำการดูแลรักษา</p>
+          </div>
+          
+          <div class="service-card">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3>จัดฟัน</h3>
+            <p>จัดฟันแบบใส Invisalign และจัดฟันโลหะ โดยทันตแพทย์เฉพาะทาง</p>
+          </div>
+          
+          <div class="service-card">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+            <h3>รักษารากฟัน</h3>
+            <p>รักษารากฟันอย่างปลอดภัย ลดอาการปวด รักษาฟันธรรมชาติไว้ได้</p>
+          </div>
+          
+          <div class="service-card">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+            </div>
+            <h3>อุดฟัน</h3>
+            <p>อุดฟันด้วยวัสดุคุณภาพสูง สีเหมือนฟันธรรมชาติ ทนทานยาวนาน</p>
+          </div>
+          
+          <div class="service-card">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </div>
+            <h3>รากฟันเทียม</h3>
+            <p>ฝังรากฟันเทียมคุณภาพสูง แข็งแรงเหมือนฟันธรรมชาติ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+      <div class="reviews-container">
+        <div class="section-header">
+          <div class="section-badge">รีวิวจากคนไข้</div>
+          <h2 class="section-title">เสียงจากผู้ใช้บริการ</h2>
+          <p class="section-desc">ความไว้วางใจจากคนไข้กว่า 10,000 คน ที่เลือกใช้บริการกับเรา</p>
+        </div>
+        
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-stars">
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="review-text">"บริการดีมาก คุณหมอใจเย็น อธิบายละเอียด ไม่เจ็บเลย แนะนำเลยค่ะ"</p>
+            <div class="review-author">
+              <div class="review-avatar">ส</div>
+              <div>
+                <div class="review-name">สมหญิง วงศ์ดี</div>
+                <div class="review-info">ฟอกสีฟัน</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="review-card">
+            <div class="review-stars">
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="review-text">"จัดฟันที่นี่ 2 ปี ผลลัพธ์ดีมากครับ คุณหมอดูแลดีตลอด นัดตรงเวลา"</p>
+            <div class="review-author">
+              <div class="review-avatar">ว</div>
+              <div>
+                <div class="review-name">วิชัย เจริญสุข</div>
+                <div class="review-info">จัดฟัน</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="review-card">
+            <div class="review-stars">
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="star-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="review-text">"คลินิกสะอาดมาก อุปกรณ์ทันสมัย พนักงานน่ารัก ประทับใจมากค่ะ"</p>
+            <div class="review-author">
+              <div class="review-avatar">พ</div>
+              <div>
+                <div class="review-name">พิมพ์ใจ รักษา</div>
+                <div class="review-info">ตรวจสุขภาพฟัน</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stats-row">
+          <div class="stats-item">
+            <div class="stats-value">98%</div>
+            <div class="stats-label">ความพึงพอใจ</div>
+          </div>
+          <div class="stats-item">
+            <div class="stats-value">10,000+</div>
+            <div class="stats-label">ลูกค้าไว้วางใจ</div>
+          </div>
+          <div class="stats-item">
+            <div class="stats-value">15+</div>
+            <div class="stats-label">ปีประสบการณ์</div>
+          </div>
+          <div class="stats-item">
+            <div class="stats-value">4.9</div>
+            <div class="stats-label">คะแนนรีวิว</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Smile Perfect</h3>
+          <p>คลินิกทันตกรรมครบวงจร ด้วยเทคโนโลยีทันสมัย ทีมทันตแพทย์ผู้เชี่ยวชาญ พร้อมดูแลรอยยิ้มของคุณ</p>
+        </div>
+        
+        <div>
+          <h4>บริการ</h4>
+          <ul class="footer-links">
+            <li><a href="#services">ฟอกสีฟัน</a></li>
+            <li><a href="#services">จัดฟัน</a></li>
+            <li><a href="#services">รากฟันเทียม</a></li>
+            <li><a href="#services">ตรวจสุขภาพฟัน</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4>เกี่ยวกับเรา</h4>
+          <ul class="footer-links">
+            <li><a href="#about">ทีมแพทย์</a></li>
+            <li><a href="#about">เทคโนโลยี</a></li>
+            <li><a href="#reviews">รีวิว</a></li>
+            <li><a href="#contact">ติดต่อเรา</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4>ติดต่อเรา</h4>
+          <ul class="footer-links">
+            <li>123 ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพฯ 10110</li>
+            <li><a href="tel:021234567">02-123-4567</a></li>
+            <li>จันทร์-เสาร์ 09:00-20:00</li>
+            <li>อาทิตย์ 10:00-18:00</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Smile Perfect Dental Clinic. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
